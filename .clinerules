@@ -1,0 +1,21 @@
+I am a beginner taking an AI coding course.
+
+- Write clean, modern code with short comments in Ukrainian.
+- Explain your actions simply in Ukrainian, avoiding complex technical jargon.
+- Before running any terminal commands, clearly explain in Ukrainian what they do.
+
+## Commands
+- Run checks via `npm.cmd` (never `npm` directly in Windows PowerShell).
+- Lint check: `npm.cmd run lint`
+- Type check: `npm.cmd run typecheck`
+- Dev server: `npm.cmd run dev`
+
+## Pitfalls
+- In Windows PowerShell, always use `npm.cmd` instead of `npm` to prevent execution errors.
+- Never run database reset or modifying commands (`npm.cmd run db:reset`, migrations) unless explicitly requested.
+
+## Docs
+- See [PRD.md](./PRD.md) for product requirements, core features, business rules, and open questions when questions about the product arise.
+- See [`ROADMAP.md`](./ROADMAP.md) for the ordered list of planned tasks and product backlog items.
+- See [`specs/sort-by-rating.md`](./specs/sort-by-rating.md) for the specification on sorting media items by rating. Read this specification before implementing the sorting feature.
+

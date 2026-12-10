@@ -5,6 +5,7 @@ import { applyCompletionRule } from "./completion-rule.ts";
 import type {
   CreateMediaInput,
   MediaStatusValue,
+  MediaTypeValue,
   UpdateMediaInput,
 } from "./media.schema.ts";
 
@@ -16,6 +17,7 @@ const mediaSelect = {
   type: true,
   status: true,
   rating: true,
+  notes: true,
   completedAt: true,
   createdAt: true,
   updatedAt: true,
@@ -26,7 +28,10 @@ export type MediaItem = Prisma.MediaItemGetPayload<{
 }>;
 
 type ListParams = {
+  type?: MediaTypeValue;
   status?: MediaStatusValue;
+  search?: string;
+  sort?: "rating_asc" | "rating_desc";
   page: number;
   perPage: number;
 };
@@ -41,14 +46,26 @@ type MediaPage = {
 
 export async function list(
   userId: number,
-  { status, page, perPage }: ListParams,
+  { type, status, search, sort, page, perPage }: ListParams,
 ): Promise<MediaPage> {
-  const where = { userId, status };
+  const where = {
+    userId,
+    type,
+    status,
+    ...(search ? { title: { contains: search } } : {}),
+  };
+  const orderBy: Prisma.MediaItemOrderByWithRelationInput[] =
+    sort === "rating_asc"
+      ? [{ rating: { sort: "asc", nulls: "last" } }, { id: "desc" }]
+      : sort === "rating_desc"
+        ? [{ rating: { sort: "desc", nulls: "last" } }, { id: "desc" }]
+        : [{ createdAt: "desc" }, { id: "desc" }];
+
   const [items, totalItems] = await Promise.all([
     prisma.mediaItem.findMany({
       where,
       select: mediaSelect,
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      orderBy,
       skip: (page - 1) * perPage,
       take: perPage,
     }),
@@ -84,6 +101,7 @@ export async function create(
     data: {
       title: input.title,
       type: input.type,
+      notes: input.notes,
       ...state,
       userId,
       createdAt: now,
@@ -102,7 +120,12 @@ export async function update(
   try {
     return await prisma.mediaItem.update({
       where: { id, userId },
-      data: { title: input.title, type: input.type, ...state },
+      data: {
+        title: input.title,
+        type: input.type,
+        notes: input.notes,
+        ...state,
+      },
       select: mediaSelect,
     });
   } catch (error) {

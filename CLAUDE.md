@@ -64,6 +64,7 @@ Follow the controller/service split: controllers obtain the authenticated user a
 ## Docs
 
 Read [`PRD.md`](PRD.md) before product, domain, API, validation, or scope decisions. It is the source of truth for user privacy, media status/rating behavior, and explicit scope exclusions.
+Read `ROADMAP.md` before choosing or planning future work to review the prioritized task list.
 
 ## Verification
 

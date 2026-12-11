@@ -52,7 +52,8 @@ Follow the controller/service split: controllers obtain the authenticated user a
 - `rating` is an integer from 1 through 5 and is valid only for completed records.
 - A non-completed record must have `rating: null` and `completedAt: null`.
 - Moving to `completed` sets `completedAt`; leaving `completed` clears both `rating` and `completedAt`.
-- Do not add title search, notes, cross-user access, or other product features without a product requirement change.
+- Personal `notes` are optional, limited to 1000 characters, and available for records in any status.
+- Implement title search and notes according to `PRD.md` and their specifications; do not add cross-user access or other features without a product requirement change.
 
 ## Prisma and Generated Code
 

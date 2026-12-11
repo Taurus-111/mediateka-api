@@ -142,12 +142,40 @@ paths:
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          required: false
+          description: Filter items by media type
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           required: false
           description: Filter items by status
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: search
+          in: query
+          required: false
+          description: Case-insensitive partial match on media titles
+          schema:
+            type: string
+            minLength: 1
+        - name: sort
+          in: query
+          required: false
+          description: Sort by rating. Use rating with order, or rating_asc/rating_desc to select a direction directly. Omitting this parameter preserves the default createdAt/id order.
+          schema:
+            type: string
+            enum: [rating, rating_asc, rating_desc]
+        - name: order
+          in: query
+          required: false
+          description: Rating sort direction when sort is rating. Items with no rating are always placed after rated items. Equal ratings are ordered by createdAt descending and id descending.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           required: false
@@ -349,6 +377,7 @@ components:
         - type
         - status
         - rating
+        - notes
         - completedAt
         - createdAt
         - updatedAt
@@ -367,6 +396,10 @@ components:
           type: integer
           minimum: 1
           maximum: 5
+          nullable: true
+        notes:
+          type: string
+          maxLength: 1000
           nullable: true
         completedAt:
           type: string
@@ -399,6 +432,11 @@ components:
           minimum: 1
           maximum: 5
           description: Allowed only when status is completed
+        notes:
+          type: string
+          maxLength: 1000
+          nullable: true
+          description: Optional personal note; null or an empty/whitespace-only string clears it
 
     UpdateMediaRequest:
       type: object
@@ -418,6 +456,11 @@ components:
           minimum: 1
           maximum: 5
           description: Allowed only for completed items
+        notes:
+          type: string
+          maxLength: 1000
+          nullable: true
+          description: Optional personal note; null or an empty/whitespace-only string clears it
 
     MediaPage:
       type: object

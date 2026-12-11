@@ -31,7 +31,8 @@ type ListParams = {
   type?: MediaTypeValue;
   status?: MediaStatusValue;
   search?: string;
-  sort?: "rating_asc" | "rating_desc";
+  sort?: "rating" | "rating_asc" | "rating_desc";
+  order: "asc" | "desc";
   page: number;
   perPage: number;
 };
@@ -46,7 +47,7 @@ type MediaPage = {
 
 export async function list(
   userId: number,
-  { type, status, search, sort, page, perPage }: ListParams,
+  { type, status, search, sort, order, page, perPage }: ListParams,
 ): Promise<MediaPage> {
   const where = {
     userId,
@@ -54,13 +55,22 @@ export async function list(
     status,
     ...(search ? { title: { contains: search } } : {}),
   };
-  const orderBy: Prisma.MediaItemOrderByWithRelationInput[] =
+  const ratingOrder =
     sort === "rating_asc"
-      ? [{ rating: { sort: "asc", nulls: "last" } }, { id: "desc" }]
+      ? "asc"
       : sort === "rating_desc"
-        ? [{ rating: { sort: "desc", nulls: "last" } }, { id: "desc" }]
-        : [{ createdAt: "desc" }, { id: "desc" }];
-
+        ? "desc"
+        : sort === "rating"
+          ? order
+          : undefined;
+  const orderBy: Prisma.MediaItemOrderByWithRelationInput[] =
+    ratingOrder === undefined
+      ? [{ createdAt: "desc" }, { id: "desc" }]
+      : [
+          { rating: { sort: ratingOrder, nulls: "last" } },
+          { createdAt: "desc" },
+          { id: "desc" },
+        ];
   const [items, totalItems] = await Promise.all([
     prisma.mediaItem.findMany({
       where,

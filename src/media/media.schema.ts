@@ -37,11 +37,12 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
-export const listMediaQuerySchema = z.object({
+export const listMediaQuerySchema = z.strictObject({
   type: mediaTypeSchema.optional(),
   status: mediaStatusSchema.optional(),
   search: z.string().trim().min(1).optional(),
-  sort: z.enum(["rating_asc", "rating_desc"]).optional(),
+  sort: z.enum(["rating", "rating_asc", "rating_desc"]).optional(),
+  order: z.enum(["asc", "desc"]).default("desc"),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });

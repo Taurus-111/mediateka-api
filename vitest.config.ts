@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     env: {
       DATABASE_URL: "file:./test.db",
+      NODE_ENV: "test",
     },
     globalSetup: ["./vitest.global-setup.ts"],
     fileParallelism: false,

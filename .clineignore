@@ -1,5 +1,14 @@
-# Забороняємо читати всі файли зі змінними середовища та секретами
-.env*
-
-# Але дозволяємо читати файл-шаблон без реальних паролів
-!.env.example
+﻿.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*password*
+*credentials*
+id_rsa*
+node_modules/
+.git/
+dist/
+build/

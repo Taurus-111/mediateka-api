@@ -65,6 +65,8 @@ Follow the controller/service split: controllers obtain the authenticated user a
 
 Read [`PRD.md`](PRD.md) before product, domain, API, validation, or scope decisions. It is the source of truth for user privacy, media status/rating behavior, and explicit scope exclusions.
 Read `ROADMAP.md` before choosing or planning future work to review the prioritized task list.
+Read `specs/` before implementing a planned feature, and read the matching feature specification before changing code.
+When changing an API endpoint, read `docs/openapi.yaml` and update it in the same change.
 
 ## Verification
 

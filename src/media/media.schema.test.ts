@@ -6,11 +6,13 @@ describe("listMediaQuerySchema sort validation", () => {
   it("should allow valid sort values", () => {
     expect(listMediaQuerySchema.parse({ sort: "rating_asc" })).toEqual({
       sort: "rating_asc",
+      order: "desc",
       page: 1,
       perPage: 20,
     });
     expect(listMediaQuerySchema.parse({ sort: "rating_desc" })).toEqual({
       sort: "rating_desc",
+      order: "desc",
       page: 1,
       perPage: 20,
     });
@@ -18,6 +20,7 @@ describe("listMediaQuerySchema sort validation", () => {
 
   it("should allow omitting sort", () => {
     expect(listMediaQuerySchema.parse({})).toEqual({
+      order: "desc",
       page: 1,
       perPage: 20,
     });
@@ -26,6 +29,7 @@ describe("listMediaQuerySchema sort validation", () => {
   it("should validate search parameter correctly", () => {
     expect(listMediaQuerySchema.parse({ search: "  matrix  " })).toEqual({
       search: "matrix",
+      order: "desc",
       page: 1,
       perPage: 20,
     });
@@ -36,6 +40,7 @@ describe("listMediaQuerySchema sort validation", () => {
   it("should validate type parameter correctly", () => {
     expect(listMediaQuerySchema.parse({ type: "book" })).toEqual({
       type: "book",
+      order: "desc",
       page: 1,
       perPage: 20,
     });
@@ -44,6 +49,16 @@ describe("listMediaQuerySchema sort validation", () => {
     );
   });
 
+  it("should validate order parameter", () => {
+    expect(listMediaQuerySchema.parse({ order: "asc" })).toEqual({
+      order: "asc",
+      page: 1,
+      perPage: 20,
+    });
+    expect(() => listMediaQuerySchema.parse({ order: "invalid" })).toThrow(
+      ZodError,
+    );
+  });
 
   it("should throw ZodError for invalid sort value", () => {
     expect(() => listMediaQuerySchema.parse({ sort: "invalid_sort" })).toThrow(
